@@ -1,0 +1,2 @@
+# Copyright (c) 2025, Scalable Parallel Computing Lab (SPCL), ETH Zurich, and
+# the C.A.T.S. authors. All rights reserved.
