@@ -27,7 +27,6 @@ if TYPE_CHECKING:
     from dace.codegen.dispatcher import TargetDispatcher
 
 
-@registry.autoregister_params(name='cpu')
 class CPUCodeGen(TargetCodeGenerator):
     """ SDFG CPU code generator. """
 
