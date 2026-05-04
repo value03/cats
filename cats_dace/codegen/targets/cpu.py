@@ -19,7 +19,7 @@ from dace.sdfg.validation import validate_memlet_data
 from typing import TYPE_CHECKING, Optional, Tuple, Union
 
 from dace.codegen.targets import cpp
-from dace.codegen.targets.target import TargetCodeGenerator, make_absolute
+from dace.codegen.target import TargetCodeGenerator, make_absolute
 from dace.codegen.dispatcher import DefinedType
 
 if TYPE_CHECKING:
@@ -908,7 +908,7 @@ class CPUCodeGen(TargetCodeGenerator):
                              callsite_stream: CodeIOStream):
         sdfg_label = "%s_%d_%d_%d" % (node.sdfg.name, cfg.cfg_id, state_id,
                                       dfg.node_id(node))
-        self._frame.generate_timeline(node.sdfg, node.schedule, sdfg_label)
+        self._frame.generate_timeline(node.sdfg, self._toplevel_schedule, sdfg_label)
 
     def _generate_MapEntry(self, sdfg: SDFG, cfg: ControlFlowRegion,
                            dfg: StateSubgraphView, state_id: int,

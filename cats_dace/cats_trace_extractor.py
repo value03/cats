@@ -11,7 +11,7 @@ from typing import (TYPE_CHECKING, Any, DefaultDict, Dict, List, Optional, Set,
 
 from dace.codegen.prettycode import CodeIOStream
 from dace.codegen.targets import cpp
-from dace.codegen.tools.type_inference import infer_expr_type
+from dace.sdfg.type_inference import infer_expr_type
 import numpy as np
 
 import dace
@@ -37,7 +37,7 @@ from cats_dace.codegen import control_flow as cflow
 from cats_dace.codegen.targets import cpu
 
 if TYPE_CHECKING:
-    from dace.codegen.targets.target import TargetCodeGenerator
+    from dace.codegen.target import TargetCodeGenerator
 
 
 class CATSTraceExtractor():
