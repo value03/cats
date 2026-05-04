@@ -216,6 +216,13 @@ class CATSTraceExtractor():
                         anode: Optional[nodes.AccessNode] = None,
                         edge: Optional[Union[MultiConnectorEdge[Memlet],
                                              Edge[InterstateEdge]]] = None):
+        # Empty memlets (memlet.data is None) carry no data and represent
+        # control-only edges (e.g. synchronisation between map scopes). They
+        # have nothing to register against the access trace; skip them. This
+        # path is hit by auto_optimize-produced nested SDFGs that propagate
+        # views and leave some output memlets without a data field.
+        if container is None:
+            return
         if container in sdfg.constants_prop:
             # Accesses to constants can be skipped.
             # TODO: or should we still count them?
@@ -227,10 +234,15 @@ class CATSTraceExtractor():
                 and sdfg.arrays[container].transient == False):
             return
         if isinstance(sdfg.arrays[container], data.View):
-            print(container)
-            container = self._find_viewed_container(container, sdfg, block,
+            resolved = self._find_viewed_container(container, sdfg, block,
                                                     anode)
-            print(container)
+            if resolved is None:
+                # The view chain could not be resolved (auto_optimize-produced
+                # nested SDFGs sometimes propagate view memlets whose
+                # original-storage node is not reachable from the access
+                # node). Skip the access rather than crashing the trace.
+                return
+            container = resolved
         origin_container, origin_sdfg = self._find_allocated_container(
             container, sdfg)
         desc = origin_sdfg.arrays[origin_container]
